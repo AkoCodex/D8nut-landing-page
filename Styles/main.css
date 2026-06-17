@@ -1,0 +1,232 @@
+:root {
+  --color-primary: #a3fdff;
+  --color-secondary: #ffb8ec;
+  --color-complementary: #efdcb9;
+  --color-background: #880e4f;
+  --header-height: 64px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+h1 {
+ font-size: 2.5rem;
+}
+h2 {
+ font-size: 2rem;
+}
+
+h3 {
+ font-size: 1.25rem;
+}
+
+p {
+ font-size: 1rem;
+ line-height: 1.6;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-complementary);
+}
+
+header {
+  position: fixed;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1.5rem;
+  top: 0;
+  width: 100%;
+  height: var(--header-height);
+  z-index: 2;
+  background-color: var(--color-background);
+}
+
+.header-img {
+  height: calc(var(--header-height) * 0.8);
+}
+
+.nav-list {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+}
+
+.nav-item {
+  list-style: none;
+  padding: 0 0.5rem;
+}
+
+.nav-link,
+.nav-link:visited {
+  text-decoration: none;
+  color: var(--color-complementary);
+}
+
+/* Compensa a altura do header fixo na página de galeria */
+#gallery-page { 
+  margin-top: var(--header-height);
+}
+
+.container {
+  width: 100%;
+  padding: 0 1rem;
+}
+
+#hero {
+  min-height: 100vh;
+  background-image: url(../Images/Hero.jpg);
+  background-size: cover;
+  background-position: left;
+  background-repeat: no-repeat;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  padding-top: var(--header-height);
+  padding-left: 2rem;
+}
+
+/* Overlay escuro sobre o hero para melhorar legibilidade do texto */
+#hero::before {
+  content: "";
+  position: absolute;
+  background-color: rgb(0, 0, 0, 0.45);
+  inset: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+#differences {
+  padding: 2rem 0;
+  text-align: center;
+}
+
+#differences .grid{
+  display: grid;
+  gap: 1rem;
+}
+
+#menu {
+  padding: 2rem 0;
+  text-align: center;
+}
+
+#cta, #cta-classics, #cta-choco, #cta-specials {
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+#gallery-page .cards-container{
+   grid-template-columns: 1fr; 
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 0.5rem;
+  text-align: center;
+  height: 100%;
+}
+
+.gallery-link,
+.gallery-link:visited {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.price {
+  color: white;
+  font-weight: bold;
+  margin: auto 0 0;
+}
+
+.btn {
+  display: inline-block;
+  background-color: var(--color-complementary);
+  color: var(--color-background);
+  border: none;
+  text-decoration: none;
+  font-size: 1.2rem;
+  border-radius: 2rem;
+  padding: 1rem 1.5rem;
+}
+
+footer {
+  padding: 2rem 1rem;
+  background-color: var(--color-complementary);
+  color: var(--color-background);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.footer-img {
+  height: calc(var(--header-height) * 0.8);
+ }
+
+.footer-list {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+}
+
+.footer-link,
+.footer-link:visited {
+  text-decoration: none;
+  color: var(--color-background);
+}
+
+.title {
+  color: var(--color-primary);
+  margin: 0.5rem 0;
+}
+
+.menu-img {
+  padding: 0.2rem 0;
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 1064px;
+    margin: 0 auto;  
+    padding: 0 1rem;
+  }
+
+  #differences .grid{
+  grid-template-columns: repeat(3, 1fr);
+}
+  .cards-container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  #gallery-page .cards-container {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  /* 75% = 3/4 do container, mantém colunas do mesmo tamanho que o grid de 4 */
+  #gallery-page .choco, #gallery-page .specials {
+    width: 75%;
+    margin: 0 auto;
+  }
+
+}
